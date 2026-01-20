@@ -1,0 +1,29 @@
+struct ListNode* removeNthFromEnd(struct ListNode* head, int n){
+    // Create a dummy node to handle edge cases (like removing head)
+    struct ListNode* dummy = (struct ListNode*)malloc(sizeof(struct ListNode));
+    dummy->val = 0;
+    dummy->next = head;
+
+    struct ListNode* first = dummy;
+    struct ListNode* second = dummy;
+
+    // Move first n+1 steps ahead
+    for (int i = 0; i <= n; i++) {
+        first = first->next;
+    }
+
+    // Move first to the end, keeping the gap
+    while (first != NULL) {
+        first = first->next;
+        second = second->next;
+    }
+
+    // second->next is the node to remove
+    struct ListNode* nodeToDelete = second->next;
+    second->next = second->next->next;
+    free(nodeToDelete);
+
+    struct ListNode* newHead = dummy->next;
+    free(dummy);
+    return newHead;
+}
